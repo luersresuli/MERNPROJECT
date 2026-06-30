@@ -1,5 +1,13 @@
-let http = require('http');
-http.createServer(function (req, res) {
-res.writeHead(200, { 'Content-Type': 'text/html' });
-res.end('<h1>Hello me ndryshim World!</h1>');
-}).listen(5000, 'localhost', () => { console.log('Server is created'); })
+let express = require('express');
+let app = express()
+
+//Krijimi i nje API
+app.use("/", (req,res)=>{
+    res.send("Hello")
+})
+
+
+//Krijimi i serverit
+app.listen(5000, ()=>{
+    console.log("Server created")
+})
